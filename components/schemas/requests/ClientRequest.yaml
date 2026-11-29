@@ -1,7 +1,7 @@
 type: object
 description: >-
-  Additional information about your user (from whom you've obtained the data sent in query) 
-  to increase relevance of the results. If you do not wish to provide this information, you can limit 
+  Additional information about your user (from whom you've obtained the data sent in query)
+  to increase relevance of the results. If you do not wish to provide this information, you can limit
   results to relevant countries using the `dataSource` parameter present in some modules.
 properties:
   ip:

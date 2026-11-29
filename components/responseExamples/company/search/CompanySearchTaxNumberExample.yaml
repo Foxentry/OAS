@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/search
-    code: 810048ad-806d-4b21-b89c-5459b2df3d3b
+    code: 2a63bfd6-bcbd-4d0c-9843-933e97ae668a
     query:
       type: taxNumber
       value: '2120884'
@@ -11,6 +11,8 @@ value:
         - CZ
         - SK
         - PL
+        - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       filterMode: limit
@@ -278,60 +280,6 @@ value:
         flags:
           isActive: true
       - data:
-          uuid: 451e40b7-6d07-43f0-87f2-d9b4ea9bd139
-          country: SK
-          name: KG bet, s. r. o.
-          nameOfficial: KG bet, s. r. o.
-          nameAlternative: null
-          nameNormalized: KG bet, s. r. o.
-          registrationNumber: '52078892'
-          taxNumber: '2120884084'
-          vatNumber: null
-          vatNumberSpecial: null
-          address:
-            data:
-              country: SK
-              state: null
-              region: Banskobystrický
-              district: Banská Bystrica
-              ids:
-                internal: 94fc7801-c47c-4bf6-ad72-7c95f6c2c7d2
-                external: null
-              street: 29.augusta
-              number:
-                type: null
-                part1: '1524'
-                part1Number: '1524'
-                part1Letter: null
-                part2: '24'
-                part2Number: '24'
-                part2Letter: null
-                full: 1524/24
-              streetWithNumber: 29.augusta 1524/24
-              city: Banská Bystrica
-              zip: '97401'
-              full: 29.augusta 1524/24, 97401 Banská Bystrica
-          addressOfficial:
-            data:
-              country: SK
-              street: ul. 29. augusta
-              number:
-                part1: null
-                part1Number: null
-                part1Letter: null
-                part2: null
-                part2Number: null
-                part2Letter: null
-                full: 1524/24
-              streetWithNumber: ul. 29. augusta 1524/24
-              city: Banská Bystrica
-              zip: '97401'
-              full: ul. 29. augusta 1524/24, 97401 Banská Bystrica
-          legalForm:
-            type: juridical
-        flags:
-          isActive: true
-      - data:
           uuid: 6761be1c-eb61-4fdd-b1de-bca2d3cdb51f
           country: SK
           name: Fibertel s.r.o.
@@ -440,6 +388,60 @@ value:
         flags:
           isActive: true
       - data:
+          uuid: 4f985edc-47da-49da-b41d-f14f4f89cf34
+          country: SK
+          name: BISTRANS s.r.o.
+          nameOfficial: BISTRANS s.r.o.
+          nameAlternative: null
+          nameNormalized: BISTRANS s.r.o.
+          registrationNumber: '52029956'
+          taxNumber: '2120884865'
+          vatNumber: SK2120884865
+          vatNumberSpecial: null
+          address:
+            data:
+              country: SK
+              state: null
+              region: Košický
+              district: Košice IV
+              ids:
+                internal: 79454954-7212-4263-9dfd-3f7fdf163677
+                external: null
+              street: Lichardova
+              number:
+                type: null
+                part1: '152'
+                part1Number: '152'
+                part1Letter: null
+                part2: '21'
+                part2Number: '21'
+                part2Letter: null
+                full: 152/21
+              streetWithNumber: Lichardova 152/21
+              city: Košice
+              zip: '04001'
+              full: Lichardova 152/21, 04001 Košice
+          addressOfficial:
+            data:
+              country: SK
+              street: Lichardova
+              number:
+                part1: null
+                part1Number: null
+                part1Letter: null
+                part2: null
+                part2Number: null
+                part2Letter: null
+                full: 152/21
+              streetWithNumber: Lichardova 152/21
+              city: Košice-Juh
+              zip: '04001'
+              full: Lichardova 152/21, 04001 Košice-Juh
+          legalForm:
+            type: juridical
+        flags:
+          isActive: true
+      - data:
           uuid: 05e5128d-4399-4afd-aa24-8e1ba8fa2731
           country: SK
           name: MEDICARE CENTRUM s.r.o.
@@ -494,43 +496,43 @@ value:
         flags:
           isActive: true
       - data:
-          uuid: 4f985edc-47da-49da-b41d-f14f4f89cf34
+          uuid: 7b8db674-4b26-4622-9061-80874414758a
           country: SK
-          name: BISTRANS s.r.o.
-          nameOfficial: BISTRANS s.r.o.
+          name: Staviválubela s.r.o.
+          nameOfficial: Staviválubela s.r.o.
           nameAlternative: null
-          nameNormalized: BISTRANS s.r.o.
-          registrationNumber: '52029956'
-          taxNumber: '2120884865'
-          vatNumber: SK2120884865
+          nameNormalized: Staviválubela s.r.o.
+          registrationNumber: '52079716'
+          taxNumber: '2120884161'
+          vatNumber: SK2120884161
           vatNumberSpecial: null
           address:
             data:
               country: SK
               state: null
-              region: Košický
-              district: Košice IV
+              region: Žilinský
+              district: Liptovský Mikuláš
               ids:
-                internal: 79454954-7212-4263-9dfd-3f7fdf163677
+                internal: 3a8b143b-a3e7-4d26-af80-e55a0701a7bf
                 external: null
-              street: Lichardova
+              street: Ľubeľa
               number:
                 type: null
-                part1: '152'
-                part1Number: '152'
+                part1: '419'
+                part1Number: '419'
                 part1Letter: null
-                part2: '21'
-                part2Number: '21'
+                part2: null
+                part2Number: null
                 part2Letter: null
-                full: 152/21
-              streetWithNumber: Lichardova 152/21
-              city: Košice
-              zip: '04001'
-              full: Lichardova 152/21, 04001 Košice
+                full: '419'
+              streetWithNumber: Ľubeľa 419
+              city: Ľubeľa
+              zip: '03214'
+              full: Ľubeľa 419, 03214 Ľubeľa
           addressOfficial:
             data:
               country: SK
-              street: Lichardova
+              street: Ľubeľa
               number:
                 part1: null
                 part1Number: null
@@ -538,11 +540,11 @@ value:
                 part2: null
                 part2Number: null
                 part2Letter: null
-                full: 152/21
-              streetWithNumber: Lichardova 152/21
-              city: Košice-Juh
-              zip: '04001'
-              full: Lichardova 152/21, 04001 Košice-Juh
+                full: '419'
+              streetWithNumber: Ľubeľa 419
+              city: Ľubeľa
+              zip: '03214'
+              full: Ľubeľa 419, 03214 Ľubeľa
           legalForm:
             type: juridical
         flags:

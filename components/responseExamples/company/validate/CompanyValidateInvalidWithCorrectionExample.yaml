@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/validate
-    code: 18982007-ac0e-4af8-a525-07e6feacb4b6
+    code: 3ec3affe-4083-4947-872c-98f47ed33699
     query:
       name: AVANTRO
       registrationNumber: '04997476'
@@ -12,6 +12,8 @@ value:
         - CZ
         - SK
         - PL
+        - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       resultsLimit: 10
@@ -21,7 +23,7 @@ value:
       zipFormat: false
       legalFormType: any
       correctionMode: full
-      correctionModeCrossCountry: format
+      correctionModeCrossCountry: full
   response:
     result:
       isValid: false
@@ -43,7 +45,14 @@ value:
           type: null
       flags:
         isActive: null
-      errors: []
+      errors:
+        - group: SYNTAX
+          type: VALUE_PART_MISSING
+          subtype: LEGAL_FORM
+          severity: critical
+          relatedTo:
+            - name
+          description: Company name is missing the legal form.
     resultCorrected:
       isValid: true
       data:
@@ -101,6 +110,14 @@ value:
       flags:
         isActive: true
       errors: []
-      fixes: []
+      fixes:
+        - group: SYNTAX
+          type: VALUE_PART_ADDED
+          subtype: LEGAL_FORM
+          data:
+            typeFrom: name
+            type: name
+            valueFrom: AVANTRO
+            value: AVANTRO s.r.o.
     suggestions: []
   errors: []

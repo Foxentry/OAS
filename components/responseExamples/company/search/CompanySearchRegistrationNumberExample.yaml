@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/search
-    code: 569ced07-fbd5-4144-a31a-945929a84e48
+    code: c654c1aa-ecd3-4884-9b89-58924c76ced0
     query:
       type: registrationNumber
       value: '049974'
@@ -11,6 +11,8 @@ value:
         - CZ
         - SK
         - PL
+        - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       filterMode: limit

@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/validate
-    code: 3c0221e2-ba0d-4ae8-8691-264db0789d4c
+    code: 0b7fc879-e244-4ae7-927f-74114818b962
     query:
       registrationNumber: '0499747'
       country: CZ
@@ -11,6 +11,8 @@ value:
         - CZ
         - SK
         - PL
+        - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       resultsLimit: 10

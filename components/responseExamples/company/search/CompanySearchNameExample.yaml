@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/search
-    code: ab694ecf-96d9-4904-ae53-3f948d0bc862
+    code: 9a112906-13fd-499d-9c7a-c906400d1242
     query:
       type: name
       value: Avantro
@@ -11,6 +11,8 @@ value:
         - CZ
         - SK
         - PL
+        - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       filterMode: limit

@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/validate
-    code: 7fb7cd3c-d5b0-405e-ae04-3e14ecdc1904
+    code: d2af1c30-349b-44fe-beb8-66149d406ed8
     query:
       name: AVANTRO s.r.o.
       registrationNumber: '04997476'
@@ -12,6 +12,8 @@ value:
         - CZ
         - SK
         - PL
+        - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       resultsLimit: 10

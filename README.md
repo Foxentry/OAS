@@ -1,6 +1,6 @@
 # Foxentry OpenAPI specification
 
-This repository contains the OpenAPI specification for the Foxentry API. 
+This repository contains the OpenAPI specification for the Foxentry API.
 The specification can be seen on the [Foxentry.dev](https://foxentry.dev) developer hub.
 
 ## Contributing

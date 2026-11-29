@@ -16,8 +16,8 @@ content:
         value:
           request:
             query:
-              name: test
-              surname: Ing. Petr Novák ml.
+              name: Petr
+              surname: Novák
             options:
               dataScope: full
               acceptDegrees: true

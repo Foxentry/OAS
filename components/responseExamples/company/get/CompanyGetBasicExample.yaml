@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/get
-    code: 29ec5c92-a03e-4e3d-97d9-8c4de4591394
+    code: c69bb24b-1bbe-4fc2-b3b0-9c9dafe570f4
     query:
       registrationNumber: '04997476'
       country: CZ
@@ -11,6 +11,8 @@ value:
         - CZ
         - SK
         - PL
+        - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       nameFormat: normalized

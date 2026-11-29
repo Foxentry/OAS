@@ -6,7 +6,7 @@ info:
   description: >-
     # Welcome to the Foxentry API version 2.1
 
-    Welcome to the new version of Foxentry API 2.1 Our API is designed to
+    Welcome to the new version of Foxentry API 2.1. Our API is designed to
     enhance your data management experience and provide you with even more
     powerful tools to harness the potential of getting and working with data.
 
@@ -64,15 +64,15 @@ info:
       </tr>
       <tr>
         <td>company/validate</td>
-        <td>Czech Republic, Hungary, Poland, and Slovakia</td>
+        <td>Austria, Czech Republic, Hungary, Poland, and Slovakia</td>
       </tr>
       <tr>
         <td>company/search</td>
-        <td>Czech Republic, Hungary, Poland, and Slovakia</td>
+        <td>Austria, Czech Republic, Hungary, Poland, and Slovakia</td>
       </tr>
       <tr>
         <td>company/get</td>
-        <td>Czech Republic, Hungary, Poland, and Slovakia</td>
+        <td>Austria, Czech Republic, Hungary, Poland, and Slovakia</td>
       </tr>
       <tr>
         <td>email/validate</td>
@@ -84,19 +84,19 @@ info:
       </tr>
       <tr>
         <td>location/validate</td>
-        <td>Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, France, Germany, Greece, Hungary, Iceland, Italy, Kosovo, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands, North Macedonia, Poland, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Switzerland, United Kingdom, and Vatican City</td>
+        <td>Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Kosovo, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Switzerland, United Kingdom, and Vatican City</td>
       </tr>
       <tr>
         <td>location/search</td>
-        <td>Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, France, Germany, Greece, Hungary, Iceland, Italy, Kosovo, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands, North Macedonia, Poland, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Switzerland, United Kingdom, and Vatican City</td>
+        <td>Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Kosovo, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Switzerland, United Kingdom, and Vatican City</td>
       </tr>
       <tr>
         <td>location/get</td>
-        <td>Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, France, Germany, Greece, Hungary, Iceland, Italy, Kosovo, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands, North Macedonia, Poland, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Switzerland, United Kingdom, and Vatican City</td>
+        <td>Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Kosovo, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Switzerland, United Kingdom, and Vatican City</td>
       </tr>
       <tr>
         <td>location/localize</td>
-        <td>Albania, Andorra, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, France, Germany, Greece, Hungary, Iceland, Italy, Kosovo, Liechtenstein, Luxembourg, Malta, Monaco, Montenegro, Netherlands, North Macedonia, Poland, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Switzerland, United Kingdom, and Vatican City</td>
+        <td>Albania, Andorra, Austria, Belarus, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Kosovo, Liechtenstein, Lithuania, Luxembourg, Malta, Moldova, Monaco, Montenegro, Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, San Marino, Serbia, Slovakia, Slovenia, Spain, Switzerland, United Kingdom, and Vatican City</td>
       </tr>
       <tr>
         <td>name/validate</td>
@@ -114,10 +114,10 @@ info:
     As part of our commitment to data security, you are required to obtain a
     <b>Bearer token</b> from Foxentry. If you are a new user and do not have an
     API key, create your account at https://app.foxentry.com/registration and
-    generate the key in your project settings. 
+    generate the key in your project settings.
 
 
-    ## Need help? 
+    ## Need help?
 
     Should you encounter any issues, have questions, or need assistance, please
     feel free to reach out to our dedicated support team at info@foxentry.com.
@@ -162,7 +162,7 @@ tags:
   - name: Location
     description: Location operations
   - name: Name
-    description: Names operations
+    description: Name operations
   - name: Phone
     description: Phone operations
 components:

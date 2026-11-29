@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/search
-    code: bfda4ed1-c9b7-40a2-914d-ff3f63f197af
+    code: 17860d6c-f959-4069-957c-6ac454b4747a
     query:
       type: vatNumber
       value: CZ04997
@@ -11,6 +11,8 @@ value:
         - CZ
         - SK
         - PL
+        - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       filterMode: limit
@@ -25,64 +27,10 @@ value:
       legalFormType: any
       allowPartialResults: false
   response:
-    resultsCount: 10
+    resultsCount: 11
     resultsOffset: 0
     resultsTotal: null
     results:
-      - data:
-          uuid: 337a16e0-79fd-425c-a439-3355e221ec0d
-          country: CZ
-          name: LEEPHAM s.r.o.
-          nameOfficial: LEEPHAM s.r.o.
-          nameAlternative: null
-          nameNormalized: LEEPHAM s.r.o.
-          registrationNumber: '04997387'
-          taxNumber: null
-          vatNumber: CZ04997387
-          vatNumberSpecial: null
-          address:
-            data:
-              country: CZ
-              state: null
-              region: Středočeský kraj
-              district: Mělník
-              ids:
-                internal: 5b381369-ed10-4115-926e-4dcd412a6882
-                external: '2112744'
-              street: Vojkovice
-              number:
-                type: č.p.
-                part1: '116'
-                part1Number: '116'
-                part1Letter: null
-                part2: null
-                part2Number: null
-                part2Letter: null
-                full: '116'
-              streetWithNumber: Vojkovice 116
-              city: Vojkovice
-              zip: '27744'
-              full: Vojkovice 116, 27744 Vojkovice
-          addressOfficial:
-            data:
-              country: CZ
-              street: Vojkovice
-              number:
-                part1: null
-                part1Number: null
-                part1Letter: null
-                part2: null
-                part2Number: null
-                part2Letter: null
-                full: '116'
-              streetWithNumber: Vojkovice 116
-              city: Vojkovice
-              zip: '27744'
-              full: Vojkovice 116, 27744 Vojkovice
-          legalForm:
-            type: juridical
-        flags:
-          isActive: true
       - data:
           uuid: ed969ebb-db8d-427b-8c58-7ecaca7d7f92
           country: CZ
@@ -133,6 +81,60 @@ value:
               city: Rakovník
               zip: '26901'
               full: Pod Nemocnicí 2154, 26901 Rakovník
+          legalForm:
+            type: juridical
+        flags:
+          isActive: true
+      - data:
+          uuid: 337a16e0-79fd-425c-a439-3355e221ec0d
+          country: CZ
+          name: LEEPHAM s.r.o.
+          nameOfficial: LEEPHAM s.r.o.
+          nameAlternative: null
+          nameNormalized: LEEPHAM s.r.o.
+          registrationNumber: '04997387'
+          taxNumber: null
+          vatNumber: CZ04997387
+          vatNumberSpecial: null
+          address:
+            data:
+              country: CZ
+              state: null
+              region: Středočeský kraj
+              district: Mělník
+              ids:
+                internal: 5b381369-ed10-4115-926e-4dcd412a6882
+                external: '2112744'
+              street: Vojkovice
+              number:
+                type: č.p.
+                part1: '116'
+                part1Number: '116'
+                part1Letter: null
+                part2: null
+                part2Number: null
+                part2Letter: null
+                full: '116'
+              streetWithNumber: Vojkovice 116
+              city: Vojkovice
+              zip: '27744'
+              full: Vojkovice 116, 27744 Vojkovice
+          addressOfficial:
+            data:
+              country: CZ
+              street: Vojkovice
+              number:
+                part1: null
+                part1Number: null
+                part1Letter: null
+                part2: null
+                part2Number: null
+                part2Letter: null
+                full: '116'
+              streetWithNumber: Vojkovice 116
+              city: Vojkovice
+              zip: '27744'
+              full: Vojkovice 116, 27744 Vojkovice
           legalForm:
             type: juridical
         flags:
@@ -300,6 +302,60 @@ value:
         flags:
           isActive: true
       - data:
+          uuid: 92dd746c-1a66-4b2a-9706-82628a157463
+          country: CZ
+          name: Jevyx-car s.r.o.
+          nameOfficial: Jevyx-car s.r.o.
+          nameAlternative: null
+          nameNormalized: Jevyx-car s.r.o.
+          registrationNumber: '04997174'
+          taxNumber: null
+          vatNumber: CZ04997174
+          vatNumberSpecial: null
+          address:
+            data:
+              country: CZ
+              state: null
+              region: Jihomoravský kraj
+              district: Brno-město
+              ids:
+                internal: 3cbaf324-011b-48f3-95dd-f2c60b5905f5
+                external: '42289475'
+              street: Pražákova
+              number:
+                type: č.p.
+                part1: '1008'
+                part1Number: '1008'
+                part1Letter: null
+                part2: '69'
+                part2Number: '69'
+                part2Letter: null
+                full: 1008/69
+              streetWithNumber: Pražákova 1008/69
+              city: Brno
+              zip: '63900'
+              full: Pražákova 1008/69, 63900 Brno
+          addressOfficial:
+            data:
+              country: CZ
+              street: Pražákova
+              number:
+                part1: null
+                part1Number: null
+                part1Letter: null
+                part2: null
+                part2Number: null
+                part2Letter: null
+                full: 1008/69
+              streetWithNumber: Pražákova 1008/69
+              city: Brno
+              zip: '63900'
+              full: Pražákova 1008/69, 63900 Brno
+          legalForm:
+            type: juridical
+        flags:
+          isActive: true
+      - data:
           uuid: 2197de26-a98a-451d-b533-da457e73af5b
           country: CZ
           name: Niema pawn s.r.o.
@@ -354,43 +410,43 @@ value:
         flags:
           isActive: true
       - data:
-          uuid: 92dd746c-1a66-4b2a-9706-82628a157463
+          uuid: 013647f6-9142-46b8-aeed-4b82a9e914cb
           country: CZ
-          name: Jevyx-car s.r.o.
-          nameOfficial: Jevyx-car s.r.o.
+          name: MAKESIM s.r.o.
+          nameOfficial: MAKESIM s.r.o.
           nameAlternative: null
-          nameNormalized: Jevyx-car s.r.o.
-          registrationNumber: '04997174'
+          nameNormalized: MAKESIM s.r.o.
+          registrationNumber: '04997735'
           taxNumber: null
-          vatNumber: CZ04997174
+          vatNumber: CZ04997735
           vatNumberSpecial: null
           address:
             data:
               country: CZ
               state: null
-              region: Jihomoravský kraj
-              district: Brno-město
+              region: Hlavní město Praha
+              district: území Hlavního města Prahy
               ids:
-                internal: 3cbaf324-011b-48f3-95dd-f2c60b5905f5
-                external: '42289475'
-              street: Pražákova
+                internal: 86ef6d6d-79f8-4c4b-9328-5179c0725b10
+                external: '21843139'
+              street: Donovalská
               number:
                 type: č.p.
-                part1: '1008'
-                part1Number: '1008'
+                part1: '1756'
+                part1Number: '1756'
                 part1Letter: null
-                part2: '69'
-                part2Number: '69'
+                part2: '45'
+                part2Number: '45'
                 part2Letter: null
-                full: 1008/69
-              streetWithNumber: Pražákova 1008/69
-              city: Brno
-              zip: '63900'
-              full: Pražákova 1008/69, 63900 Brno
+                full: 1756/45
+              streetWithNumber: Donovalská 1756/45
+              city: Praha 4
+              zip: '14900'
+              full: Donovalská 1756/45, 14900 Praha 4
           addressOfficial:
             data:
               country: CZ
-              street: Pražákova
+              street: Donovalská
               number:
                 part1: null
                 part1Number: null
@@ -398,11 +454,11 @@ value:
                 part2: null
                 part2Number: null
                 part2Letter: null
-                full: 1008/69
-              streetWithNumber: Pražákova 1008/69
-              city: Brno
-              zip: '63900'
-              full: Pražákova 1008/69, 63900 Brno
+                full: 1756/45
+              streetWithNumber: Donovalská 1756/45
+              city: Praha
+              zip: '14900'
+              full: Donovalská 1756/45, 14900 Praha
           legalForm:
             type: juridical
         flags:
@@ -462,43 +518,43 @@ value:
         flags:
           isActive: true
       - data:
-          uuid: 02d7bbde-868f-4f5b-ad64-fb0b8613ca0f
+          uuid: 5673d264-e71e-484d-bb4c-ef7db24f94e6
           country: CZ
-          name: Ascent Capital s.r.o.
-          nameOfficial: Ascent Capital s.r.o.
+          name: ZAKFARM s.r.o.
+          nameOfficial: ZAKFARM s.r.o.
           nameAlternative: null
-          nameNormalized: Ascent Capital s.r.o.
-          registrationNumber: '04997859'
+          nameNormalized: ZAKFARM s.r.o.
+          registrationNumber: '04997981'
           taxNumber: null
-          vatNumber: CZ04997859
+          vatNumber: CZ04997981
           vatNumberSpecial: null
           address:
             data:
               country: CZ
               state: null
-              region: Hlavní město Praha
-              district: území Hlavního města Prahy
+              region: Zlínský kraj
+              district: Zlín
               ids:
-                internal: c3c2369b-c2d0-4c5c-910c-20116e7395c2
-                external: '22653473'
-              street: Na zájezdu
+                internal: 19582178-658f-40b6-97c1-53d960b4e1e3
+                external: '4125631'
+              street: Rudimov
               number:
                 type: č.p.
-                part1: '2132'
-                part1Number: '2132'
+                part1: '105'
+                part1Number: '105'
                 part1Letter: null
-                part2: '11'
-                part2Number: '11'
+                part2: null
+                part2Number: null
                 part2Letter: null
-                full: 2132/11
-              streetWithNumber: Na zájezdu 2132/11
-              city: Praha 10
-              zip: '10100'
-              full: Na zájezdu 2132/11, 10100 Praha 10
+                full: '105'
+              streetWithNumber: Rudimov 105
+              city: Rudimov
+              zip: '76321'
+              full: Rudimov 105, 76321 Rudimov
           addressOfficial:
             data:
               country: CZ
-              street: Na zájezdu
+              street: Rudimov
               number:
                 part1: null
                 part1Number: null
@@ -506,65 +562,11 @@ value:
                 part2: null
                 part2Number: null
                 part2Letter: null
-                full: 2132/11
-              streetWithNumber: Na zájezdu 2132/11
-              city: Praha
-              zip: '10100'
-              full: Na zájezdu 2132/11, 10100 Praha
-          legalForm:
-            type: juridical
-        flags:
-          isActive: true
-      - data:
-          uuid: 013647f6-9142-46b8-aeed-4b82a9e914cb
-          country: CZ
-          name: MAKESIM s.r.o.
-          nameOfficial: MAKESIM s.r.o.
-          nameAlternative: null
-          nameNormalized: MAKESIM s.r.o.
-          registrationNumber: '04997735'
-          taxNumber: null
-          vatNumber: CZ04997735
-          vatNumberSpecial: null
-          address:
-            data:
-              country: CZ
-              state: null
-              region: Hlavní město Praha
-              district: území Hlavního města Prahy
-              ids:
-                internal: 86ef6d6d-79f8-4c4b-9328-5179c0725b10
-                external: '21843139'
-              street: Donovalská
-              number:
-                type: č.p.
-                part1: '1756'
-                part1Number: '1756'
-                part1Letter: null
-                part2: '45'
-                part2Number: '45'
-                part2Letter: null
-                full: 1756/45
-              streetWithNumber: Donovalská 1756/45
-              city: Praha 4
-              zip: '14900'
-              full: Donovalská 1756/45, 14900 Praha 4
-          addressOfficial:
-            data:
-              country: CZ
-              street: Donovalská
-              number:
-                part1: null
-                part1Number: null
-                part1Letter: null
-                part2: null
-                part2Number: null
-                part2Letter: null
-                full: 1756/45
-              streetWithNumber: Donovalská 1756/45
-              city: Praha
-              zip: '14900'
-              full: Donovalská 1756/45, 14900 Praha
+                full: '105'
+              streetWithNumber: Rudimov 105
+              city: Rudimov
+              zip: '76321'
+              full: Rudimov 105, 76321 Rudimov
           legalForm:
             type: juridical
         flags:

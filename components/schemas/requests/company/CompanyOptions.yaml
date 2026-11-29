@@ -21,6 +21,7 @@ properties:
       type: string
       example: CZ
     default:
+      - AT
       - CZ
       - HU
       - PL
@@ -30,6 +31,7 @@ properties:
       - SK
       - PL
       - HU
+      - AT
   includeTerminatedSubjects:
     type: boolean
     description: >-

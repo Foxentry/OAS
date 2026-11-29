@@ -28,8 +28,8 @@ allOf:
       correctionMode:
         description: >-
           This option determines how automatic corrections are handled. You can choose between
-          <b>full</b> to allow all corrections, <b>format</b> to fix formatting only, 
-          <b>suggestion</b> to return corrected data in suggestions, or <b>none</b> 
+          <b>full</b> to allow all corrections, <b>format</b> to fix formatting only,
+          <b>suggestion</b> to return corrected data in suggestions, or <b>none</b>
           for no corrections to be applied. Quality of data differs between countries, therefore
           it might be desirable to limit the correction mode in some cases.
         type: string
@@ -44,9 +44,9 @@ allOf:
       correctionModeCrossCountry:
         description: >-
           This option determines how automatic corrections are handled when a result from another country
-          matches your query. You can choose between <b>full</b> to allow all corrections, <b>format</b> 
-          to fix formatting only, <b>suggestion</b> to return corrected data in suggestions, or <b>none</b> 
-          for no corrections to be applied. Quality of data differs between countries, therefore it might 
+          matches your query. You can choose between <b>full</b> to allow all corrections, <b>format</b>
+          to fix formatting only, <b>suggestion</b> to return corrected data in suggestions, or <b>none</b>
+          for no corrections to be applied. Quality of data differs between countries, therefore it might
           be desirable to limit the correction mode in some cases.
         type: string
         enum:

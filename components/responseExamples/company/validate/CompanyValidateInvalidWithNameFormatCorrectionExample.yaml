@@ -2,7 +2,7 @@ value:
   status: 200
   request:
     endpoint: company/validate
-    code: 42d73fa0-1d6e-4999-b640-3c9665eabfb9
+    code: 7689fca0-3190-4ff1-b1dd-c0ed678b0735
     query:
       name: Lidl Magyarország Bt.
       country: HU
@@ -12,6 +12,7 @@ value:
         - SK
         - PL
         - HU
+        - AT
       dataScope: basic
       includeTerminatedSubjects: false
       resultsLimit: 10

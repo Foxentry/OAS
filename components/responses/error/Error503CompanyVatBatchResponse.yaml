@@ -1,0 +1,35 @@
+description: Service Unavailable.
+headers:
+  foxentry-api-version:
+    $ref: ./../../headers/Foxentry-Api-Version.yaml
+  foxentry-rate-limit:
+    $ref: ./../../headers/Foxentry-Rate-Limit.yaml
+  foxentry-rate-limit-period:
+    $ref: ./../../headers/Foxentry-Rate-Limit-Period.yaml
+  foxentry-rate-limit-remaining:
+    $ref: ./../../headers/Foxentry-Rate-Limit-Remaining.yaml
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        status:
+          type: integer
+          description: Status of API response.
+          example: 503
+        request:
+          $ref: ./../../schemas/GlobalRequest.yaml
+        errors:
+          description: List of errors related to the request.
+          type: array
+          items:
+            oneOf:
+              - $ref: ./../../schemas/requestErrors/503/Error503RequestBatchDisabled.yaml
+              - $ref: ./../../schemas/requestErrors/503/Error503RequestEndpointNotAvailable.yaml
+      required:
+        - status
+        - request
+        - errors
+    examples:
+      disabled:
+        $ref: ./../../responseExamples/company/vat/CompanyVatBatchDisabledExample.yaml

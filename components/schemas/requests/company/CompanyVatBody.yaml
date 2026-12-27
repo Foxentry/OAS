@@ -1,0 +1,82 @@
+type: object
+properties:
+  customId:
+    type:
+      - string
+      - "null"
+    description: Custom ID assigned by you if you need so.
+    example: customer567914
+  query:
+    type: object
+    properties:
+      vatNumber:
+        type: string
+        description: >-
+          EU VAT number, with or without its country prefix. When the prefix
+          is present (`CZ04997476`), `countryCode` is not needed; a
+          `vatNumber` and `countryCode` that disagree are rejected rather
+          than guessed at. Greece is accepted under both its ISO code `GR`
+          and VIES's own `EL`.
+        example: CZ04997476
+      countryCode:
+        type: string
+        description: >-
+          Country codes in format [ISO-3166-1
+          alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). Needed
+          only when `vatNumber` carries no country prefix. The United
+          Kingdom (`GB`) is rejected -- VIES has not covered it since
+          Brexit. Northern Ireland (`XI`) is checked normally.
+        example: CZ
+      requesterVatNumber:
+        type: string
+        description: >-
+          Your own EU VAT number. When present, VIES returns a
+          `consultationNumber` -- the only document usable towards a tax
+          authority.
+        example: CZ04997476
+    required:
+      - vatNumber
+  options:
+    type: object
+    properties:
+      maxWait:
+        type: integer
+        description: >-
+          How many seconds to wait for an answer before the call returns
+          `pending` and continues checking in the background. A new
+          query needs at least 4 seconds, so with 1 to 3 only a stored answer
+          comes back right away.
+        minimum: 1
+        maximum: 15
+        default: 15
+        example: 15
+      async:
+        type: boolean
+        description: >-
+          Skip waiting altogether and return `pending` at once, with a
+          `checkId` to pick the result up later. A query carrying
+          `requesterVatNumber` is always answered live regardless.
+        default: false
+        example: false
+      fresh:
+        type: boolean
+        description: >-
+          Always ask VIES, never return a stored answer up to 7 days old.
+        default: false
+        example: false
+      webhookUrl:
+        type:
+          - string
+          - "null"
+        format: uri
+        maxLength: 2048
+        description: >-
+          Where to send the result when the call answers `pending`. A result
+          returned by the call itself is not sent. The address must be
+          `https` on a domain name, without a port, user name or password. For
+          this request it replaces the webhook set up for your project. The
+          delivery is not signed: confirm it with `GET /company/vat/{checkId}`
+          before you act on it. It cannot be sent with a website (public) key.
+          See the `companyVatResult` webhook.
+        default: null
+        example: https://www.example.com/vat-result

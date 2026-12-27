@@ -1,0 +1,19 @@
+summary: Delivered after 30 minutes of retries in the background -- never silently dropped.
+value:
+  eventType: company.vat.result
+  idempotencyKey: 7c8d9e0f1a2b4c3d9e0f1a2b4c3d9e0f
+  occurredAt: '2026-12-12T11:17:00+01:00'
+  data:
+    vies:
+      status: unavailable
+      source: vies
+      checkedAt: '2026-12-12T11:17:00+01:00'
+      checkId: 7c8d9e0f1a2b4c3d9e0f1a2b4c3d9e0f
+      customId: null
+      resultUrl: https://api.foxentry.com/company/vat/7c8d9e0f1a2b4c3d9e0f1a2b4c3d9e0f
+      countryCode: DE
+      vatNumber: '123456789'
+      name: null
+      address: null
+      consultationNumber: null
+    vat: null

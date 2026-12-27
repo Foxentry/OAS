@@ -1,0 +1,87 @@
+post:
+  tags:
+    - Company
+  summary: company/vat result delivered by webhook
+  description: >-
+    Foxentry calls this on the address you sent in `options.webhookUrl`, or
+    else on the one set up for your project, once a
+    `company/vat` check resolves in the background (`valid`, `invalid` or
+    `unavailable`) -- the webhook delivery counterpart of polling `GET
+    /company/vat/{checkId}` for the same checkId. A project-wide address
+    and its secret are set up by Foxentry on request at info@foxentry.com,
+    together with a test event (`eventType: webhook.test`).
+
+
+    **An address from the request is not signed.** A delivery to
+    `options.webhookUrl` has no `X-Foxentry-Webhook-Signature` header. Take
+    it as a notice that the result is ready and read the result itself with
+    `GET /company/vat/{checkId}`.
+
+
+    **Verifying the signature.** Every delivery to the project's own address carries
+    `X-Foxentry-Webhook-Signature: sha256=<hex>`, an HMAC-SHA256 over the
+    string `<X-Foxentry-Webhook-Timestamp value>.<raw request body>`, keyed
+    on your project's own webhook secret. Recompute it the same way and
+    compare before trusting the body; the timestamp is part of the signed
+    material specifically so you can also reject an old, replayed delivery
+    on your own end -- Foxentry does not enforce a freshness window for
+    you.
+
+
+    **De-duplicating a retry.** `X-Foxentry-Webhook-Idempotency-Key`
+    (repeated in the body as `idempotencyKey`) is the resolved check's own
+    `checkId`, unchanged across every attempt of the same event -- process
+    it once per key, regardless of how many attempts it took to succeed.
+
+
+    **Retry schedule.** If your endpoint does not answer with a 2xx status
+    within 5 seconds, or answers with anything else, Foxentry retries up to
+    6 times, 1 minute, 5 minutes, 30 minutes, 2 hours, 6 hours and 24 hours
+    after the previous attempt -- 7 attempts in total over a bit under a
+    day and a half. A result already picked up via `GET
+    /company/vat/{checkId}` during that time is unaffected; delivery and
+    pickup are independent of each other.
+  operationId: CompanyVatResultWebhook
+  parameters:
+    - name: X-Foxentry-Webhook-Event
+      in: header
+      required: true
+      description: The event type, repeated from the body's own `eventType` for a receiver that routes on headers alone.
+      schema:
+        type: string
+        enum: [company.vat.result, webhook.test]
+        example: company.vat.result
+    - name: X-Foxentry-Webhook-Idempotency-Key
+      in: header
+      required: true
+      description: Repeats the body's own `idempotencyKey` -- the same value on every retry of this one event.
+      schema:
+        type: string
+        example: 3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+    - name: X-Foxentry-Webhook-Timestamp
+      in: header
+      required: true
+      description: Unix timestamp (seconds) this delivery attempt was made at -- part of the signed material, see the signature below.
+      schema:
+        type: string
+        example: '1765530580'
+    - name: X-Foxentry-Webhook-Signature
+      in: header
+      required: false
+      description: 'Only on a delivery to the address set up for your project. `sha256=<hex>` -- HMAC-SHA256 over `<X-Foxentry-Webhook-Timestamp>.<raw body>`, keyed on your project''s webhook secret.'
+      schema:
+        type: string
+        example: sha256=5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d1
+  requestBody:
+    $ref: ./../../components/requestBodies/webhook/CompanyVatResultWebhookRequest.yaml
+  responses:
+    '2XX':
+      description: >-
+        Delivery acknowledged -- no further attempt is made for this
+        `idempotencyKey`. The response body itself is ignored.
+    default:
+      description: >-
+        Anything else -- including no response within 5 seconds -- is
+        treated as a failed attempt and retried per the schedule above
+        until attempts are exhausted.
+  security: []

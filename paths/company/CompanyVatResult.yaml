@@ -1,0 +1,43 @@
+get:
+  tags:
+    - Company
+  summary: Pick up a pending company/vat result
+  description: >-
+    Picks up the result of a check that returned <b>pending</b>, or of one
+    item sent to `POST /company/vat/batch`, by its `checkId`. Answers
+    <b>pending</b> while the check is still running and <b>unavailable</b>
+    once its retries are exhausted. A `checkId` that was never issued, or
+    whose result has already been removed (7 days after the check), answers
+    HTTP 404 with `VALUE`/`NOT_FOUND`/`checkId`; a malformed one answers
+    HTTP 400. Neither is charged.
+  operationId: CompanyVatResult
+  parameters:
+    - $ref: ./../../components/parameters/Api-Version.yaml
+    - name: checkId
+      in: path
+      required: true
+      description: The `checkId` returned by a previous `company/vat` call that answered `pending`.
+      schema:
+        type: string
+        example: 3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+  responses:
+    '200':
+      $ref: ./../../components/responses/company/CompanyVatResultLookupResponse.yaml
+    '400':
+      $ref: ./../../components/responses/error/Error400Response.yaml
+    '401':
+      $ref: ./../../components/responses/error/Error401Response.yaml
+    '403':
+      $ref: ./../../components/responses/error/Error403Response.yaml
+    '404':
+      $ref: ./../../components/responses/error/Error404CompanyVatResultResponse.yaml
+    '405':
+      $ref: ./../../components/responses/error/Error405Response.yaml
+    '429':
+      $ref: ./../../components/responses/error/Error429Response.yaml
+    '500':
+      $ref: ./../../components/responses/error/Error500Response.yaml
+    '503':
+      $ref: ./../../components/responses/error/Error503Response.yaml
+  security:
+    - BearerAuth: []

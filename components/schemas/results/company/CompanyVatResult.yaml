@@ -1,0 +1,185 @@
+type: object
+properties:
+  data:
+    oneOf:
+      - type: object
+        description: Present once the request itself was accepted, regardless of what VIES answered.
+        properties:
+          vies:
+            type: object
+            description: VIES's own answer -- always present once the request was accepted.
+            properties:
+              status:
+                type: string
+                enum: [valid, invalid, pending, unavailable]
+                description: >-
+                  VIES's own answer. `unavailable` and `pending` are never a
+                  stand-in for `invalid` -- a member state, or VIES as a
+                  whole, not answering is always one of these two, never a
+                  false negative.
+                example: valid
+              source:
+                type: string
+                enum: [vies, cache]
+                description: >-
+                  `vies` for an answer VIES gave to this check, `cache` for a
+                  stored answer up to 7 days old. Send `options.fresh` to
+                  always ask VIES.
+                example: vies
+              checkedAt:
+                type: string
+                format: date-time
+                description: When VIES answered. For a stored answer it is the time of the original check.
+                example: '2026-12-12T10:15:30+01:00'
+              checkId:
+                type:
+                  - string
+                  - "null"
+                description: >-
+                  Present whenever this check ever went through the
+                  background queue -- minted once and kept unchanged once
+                  the check resolves, so the same id identifies a `pending`
+                  answer, its later `GET /company/vat/{checkId}` pickup and
+                  its webhook delivery alike. `null` only for a check
+                  answered entirely synchronously, within `options.maxWait`,
+                  that never needed one.
+                example: null
+              customId:
+                type:
+                  - string
+                  - "null"
+                description: >-
+                  Your own correlation id of one item sent to
+                  `company/vat/batch`, echoed back unchanged. `null` for
+                  every check made through `company/vat` itself.
+                example: null
+              resultUrl:
+                type:
+                  - string
+                  - "null"
+                format: uri
+                description: >-
+                  Present whenever `checkId` is -- `GET` this address to pick
+                  the result up, whether it is still `pending` or has already
+                  resolved. Send the `Foxentry-Api-Version: 2.1` header with
+                  it. `null` whenever `checkId` is.
+                example: null
+              countryCode:
+                type:
+                  - string
+                  - "null"
+                description: Country the query actually went to VIES under, without the prefix. `null` while `status` is `pending`.
+                example: CZ
+              vatNumber:
+                type:
+                  - string
+                  - "null"
+                description: The VAT number actually sent to VIES, without the country prefix. `null` while `status` is `pending`.
+                example: '04997476'
+              name:
+                type:
+                  - string
+                  - "null"
+                description: >-
+                  The company name as VIES holds it. Germany and Spain never
+                  return a name -- VIES itself does not carry one for them,
+                  so this is `null` for every DE and ES check, valid or
+                  not, not only on error.
+                example: AVANTRO s.r.o.
+              address:
+                type:
+                  - string
+                  - "null"
+                description: >-
+                  The registered address as VIES holds it. Germany and
+                  Spain never return an address -- VIES itself does not
+                  carry one for them, so this is `null` for every DE and ES
+                  check, valid or not, not only on error.
+                example: Thámova 137/16, 18600 Praha 8
+              consultationNumber:
+                type:
+                  - string
+                  - "null"
+                description: Present only when the query carried a `requesterVatNumber`. The one document usable towards a tax authority.
+                example: null
+            required:
+              - status
+              - source
+              - checkedAt
+          vat:
+            description: Local VAT-payer status from Foxentry's own data -- a different question from `flags.isViesVatPayer`, never a substitute for it. Covers Austria, Czechia, Hungary, Poland and Slovakia; `null` for other countries, for a number Foxentry's data does not hold, or while `status` is `pending`.
+            oneOf:
+              - type: object
+                properties:
+                  isVatPayer:
+                    type: boolean
+                    example: true
+                  source:
+                    type: string
+                    enum: [foxentry]
+                    example: foxentry
+              - type: "null"
+                title: Not available for this number, or not checked yet
+        required:
+          - vies
+      - type: "null"
+        title: Request rejected -- see errors
+  flags:
+    type: object
+    properties:
+      isViesVatPayer:
+        type:
+          - boolean
+          - "null"
+        description: Valid EU VAT registration according to VIES. `null` while `status` is `pending` or `unavailable` -- VIES has not answered either way.
+        example: true
+      isVatPayer:
+        type:
+          - boolean
+          - "null"
+        description: Local VAT-payer status, `data.vat.isVatPayer` repeated as a flag; `null` whenever `data.vat` is `null`.
+        example: true
+      billable:
+        type: boolean
+        description: Whether this call is charged. A `valid` or `invalid` result is charged once, when you first get it; `pending` and `unavailable` never are.
+        example: true
+    required:
+      - isViesVatPayer
+      - isVatPayer
+      - billable
+  errors:
+    type: array
+    description: >-
+      Empty for every VIES answer, including `unavailable`. A request that is
+      rejected before any VIES query (bad VAT number format, GB, a
+      `vatNumber` and `countryCode` that disagree) answers HTTP 400 instead.
+    items:
+      type: object
+      properties:
+        group:
+          type: string
+          example: VALUE
+        type:
+          type: string
+          enum: [INVALID, INVALID_FORMAT, COUNTRY_NOT_COVERED, COUNTRY_CODE_MISMATCH]
+          example: COUNTRY_NOT_COVERED
+        subtype:
+          type:
+            - string
+            - "null"
+          example: GB
+        severity:
+          type: string
+          example: critical
+        relatedTo:
+          type: array
+          items:
+            type: string
+          example: [vatNumber]
+        description:
+          type: string
+          example: Country "GB" is not covered by VIES.
+required:
+  - data
+  - flags
+  - errors

@@ -1,0 +1,28 @@
+value:
+  status: 200
+  request:
+    endpoint: company/vat
+    code: 7b1e2a30-349b-44fe-beb8-66149d406abc
+    query:
+      vatNumber: DE123456789
+  response:
+    data:
+      vies:
+        status: invalid
+        source: vies
+        checkedAt: '2026-12-12T10:16:05+01:00'
+        checkId: null
+        customId: null
+        resultUrl: null
+        countryCode: DE
+        vatNumber: '123456789'
+        name: null
+        address: null
+        consultationNumber: null
+      vat: null
+    flags:
+      isViesVatPayer: false
+      isVatPayer: null
+      billable: true
+    errors: []
+  errors: []

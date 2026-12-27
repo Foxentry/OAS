@@ -1,0 +1,11 @@
+content:
+  application/json:
+    schema:
+      $ref: ./../../schemas/webhooks/CompanyVatResultWebhookEvent.yaml
+    examples:
+      valid:
+        $ref: ./../../responseExamples/webhooks/CompanyVatResultWebhookValidExample.yaml
+      unavailable:
+        $ref: ./../../responseExamples/webhooks/CompanyVatResultWebhookUnavailableExample.yaml
+      test:
+        $ref: ./../../responseExamples/webhooks/CompanyVatResultWebhookTestExample.yaml

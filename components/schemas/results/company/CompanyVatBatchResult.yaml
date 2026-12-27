@@ -1,0 +1,114 @@
+type: object
+properties:
+  data:
+    type: object
+    properties:
+      acceptedCount:
+        type: integer
+        description: How many items were accepted. Each is charged once you get its `valid` or `invalid` result.
+        example: 2
+      rejectedCount:
+        type: integer
+        description: How many items were rejected.
+        example: 1
+      accepted:
+        type: array
+        items:
+          type: object
+          properties:
+            index:
+              type: integer
+              description: Position of the item in `query.items`, counted from 0.
+              example: 0
+            checkId:
+              type: string
+              description: Identifies the check in `GET /company/vat/{checkId}` and in its webhook.
+              example: 3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+            customId:
+              type:
+                - string
+                - "null"
+              description: Your own correlation id of the item.
+              example: order-1
+            resultUrl:
+              type:
+                - string
+                - "null"
+              format: uri
+              description: >-
+                `GET` this address to pick the result up. Send the
+                `Foxentry-Api-Version: 2.1` header with it.
+              example: https://api.foxentry.com/company/vat/3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+          required:
+            - index
+            - checkId
+            - customId
+            - resultUrl
+      rejected:
+        type: array
+        items:
+          type: object
+          properties:
+            index:
+              type: integer
+              description: Position of the item in `query.items`, counted from 0.
+              example: 2
+            vatNumber:
+              type: string
+              description: The VAT number as you sent it.
+              example: XX1
+            countryCode:
+              type:
+                - string
+                - "null"
+              description: The country code as you sent it.
+              example: null
+            customId:
+              type:
+                - string
+                - "null"
+              description: Your own correlation id of the item.
+              example: order-3
+            reason:
+              type: string
+              enum: [INVALID, BATCH_LIMIT_EXCEEDED, PROJECT_IN_FLIGHT_LIMIT_EXCEEDED, QUEUE_UNAVAILABLE]
+              description: >-
+                `INVALID` is a number or country that cannot be checked.
+                `BATCH_LIMIT_EXCEEDED` and `PROJECT_IN_FLIGHT_LIMIT_EXCEEDED`
+                mean the item is over a limit. `QUEUE_UNAVAILABLE` means the
+                item could not be queued; send it again later.
+              example: INVALID
+            description:
+              type: string
+              description: Why the item was rejected.
+              example: "countryCode is required when vatNumber carries no recognised country-code prefix."
+          required:
+            - index
+            - vatNumber
+            - countryCode
+            - customId
+            - reason
+            - description
+    required:
+      - acceptedCount
+      - rejectedCount
+      - accepted
+      - rejected
+  flags:
+    type: object
+    properties:
+      billable:
+        type: boolean
+        description: Whether this call is charged. Always `false`, items are charged once you get their results.
+        example: false
+    required:
+      - billable
+  errors:
+    type: array
+    description: Always empty. Rejected items are listed in `data.rejected`.
+    items: { }
+    maxItems: 0
+required:
+  - data
+  - flags
+  - errors

@@ -1,0 +1,40 @@
+title: Bulk verification disabled error
+type: object
+properties:
+  group:
+    enum:
+      - REQUEST
+    description: Group of error.
+    example: REQUEST
+  type:
+    enum:
+      - BATCH
+    description: Type of error.
+    example: BATCH
+  subtype:
+    enum:
+      - BULK_VERIFICATION_DISABLED
+      - WEBHOOK_DELIVERY_DISABLED
+    description: Subtype of error.
+    example: BULK_VERIFICATION_DISABLED
+  severity:
+    enum:
+      - critical
+    description: >-
+      Severity of error. <b>Info</b> = cosmetic changes that don't change the
+      overall meaning. <b>Warning</b> = typos and other errors that could affect
+      the meaning. <b>Critical</b> = critical errors.
+    example: critical
+  relatedTo:
+    description: List of the affected inputs.
+    type: array
+    items:
+      type: string
+      description: Error related to.
+    example: [items]
+  description:
+    type:
+      - string
+      - "null"
+    description: Description of error.
+    example: null

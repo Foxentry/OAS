@@ -1,0 +1,38 @@
+value:
+  status: 200
+  request:
+    endpoint: company/vat/batch
+    code: c9d0e1f2-349b-44fe-beb8-66149d406f88
+    query:
+      items:
+        - vatNumber: CZ04997476
+          customId: order-1
+        - vatNumber: '2120884337'
+          countryCode: SK
+          customId: order-2
+        - vatNumber: XX1
+          customId: order-3
+  response:
+    data:
+      acceptedCount: 2
+      rejectedCount: 1
+      accepted:
+        - index: 0
+          checkId: 3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+          customId: order-1
+          resultUrl: https://api.foxentry.com/company/vat/3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+        - index: 1
+          checkId: 7c8d9e0f1a2b4c3d9e0f1a2b4c3d9e0f
+          customId: order-2
+          resultUrl: https://api.foxentry.com/company/vat/7c8d9e0f1a2b4c3d9e0f1a2b4c3d9e0f
+      rejected:
+        - index: 2
+          vatNumber: XX1
+          countryCode: null
+          customId: order-3
+          reason: INVALID
+          description: "countryCode is required when vatNumber carries no recognised country-code prefix."
+    flags:
+      billable: false
+    errors: []
+  errors: []

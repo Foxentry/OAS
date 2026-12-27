@@ -1,0 +1,30 @@
+summary: >-
+  Retries exhausted after 30 minutes in the background -- delivered the
+  same way a `valid`/`invalid` result is, never silently dropped.
+value:
+  status: 200
+  request:
+    endpoint: company/vat/result
+    code: e5f6a7b8-349b-44fe-beb8-66149d406f44
+    checkId: 7c8d9e0f1a2b4c3d9e0f1a2b4c3d9e0f
+  response:
+    data:
+      vies:
+        status: unavailable
+        source: vies
+        checkedAt: '2026-12-12T11:17:00+01:00'
+        checkId: 7c8d9e0f1a2b4c3d9e0f1a2b4c3d9e0f
+        customId: null
+        resultUrl: https://api.foxentry.com/company/vat/7c8d9e0f1a2b4c3d9e0f1a2b4c3d9e0f
+        countryCode: DE
+        vatNumber: '123456789'
+        name: null
+        address: null
+        consultationNumber: null
+      vat: null
+    flags:
+      isViesVatPayer: null
+      isVatPayer: null
+      billable: false
+    errors: []
+  errors: []

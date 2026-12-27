@@ -1,0 +1,33 @@
+value:
+  status: 200
+  request:
+    endpoint: company/vat
+    code: d2af1c30-349b-44fe-beb8-66149d406ed8
+    query:
+      vatNumber: CZ04997476
+    options:
+      maxWait: 15
+      async: false
+  response:
+    data:
+      vies:
+        status: valid
+        source: vies
+        checkedAt: '2026-12-12T10:15:30+01:00'
+        checkId: null
+        customId: null
+        resultUrl: null
+        countryCode: CZ
+        vatNumber: '04997476'
+        name: AVANTRO s.r.o.
+        address: Thámova 137/16, 18600 Praha 8
+        consultationNumber: null
+      vat:
+        isVatPayer: true
+        source: foxentry
+    flags:
+      isViesVatPayer: true
+      isVatPayer: true
+      billable: true
+    errors: []
+  errors: []

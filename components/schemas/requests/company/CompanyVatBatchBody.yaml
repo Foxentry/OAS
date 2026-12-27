@@ -1,0 +1,68 @@
+type: object
+properties:
+  customId:
+    type:
+      - string
+      - "null"
+    description: Custom ID assigned by you if you need so.
+    example: customer567914
+  query:
+    type: object
+    properties:
+      items:
+        type: array
+        description: VAT numbers to check.
+        minItems: 1
+        maxItems: 5000
+        items:
+          type: object
+          properties:
+            vatNumber:
+              type: string
+              description: EU VAT number, with or without its country prefix.
+              example: CZ04997476
+            countryCode:
+              type: string
+              description: >-
+                Needed only when `vatNumber` carries no country prefix, in
+                format [ISO-3166-1
+                alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+              example: CZ
+            requesterVatNumber:
+              type: string
+              description: >-
+                Your own EU VAT number. When present, VIES returns a
+                `consultationNumber` for this item.
+              example: CZ04997476
+            customId:
+              type: string
+              description: Your own correlation id, returned with the item and with its result.
+              example: order-1
+          required:
+            - vatNumber
+    required:
+      - items
+  options:
+    type: object
+    properties:
+      fresh:
+        type: boolean
+        description: >-
+          Always ask VIES, never return a stored answer up to 7 days old.
+        default: false
+        example: false
+      webhookUrl:
+        type:
+          - string
+          - "null"
+        format: uri
+        maxLength: 2048
+        description: >-
+          Where to send the result of every accepted item. The address must be
+          `https` on a domain name, without a port, user name or password. For
+          this request it replaces the webhook set up for your project. The
+          delivery is not signed: confirm it with `GET /company/vat/{checkId}`
+          before you act on it. It cannot be sent with a website (public) key.
+          See the `companyVatResult` webhook.
+        default: null
+        example: https://www.example.com/vat-result

@@ -1,0 +1,50 @@
+post:
+  tags:
+    - Company
+  summary: Check an EU VAT number against VIES
+  description: >-
+    Checks a VAT number against VIES, the European Commission's VAT
+    Information Exchange System. A member state or VIES itself not
+    answering within <b>options.maxWait</b> never comes back as
+    <b>invalid</b> -- it is <b>pending</b> (continuing in the background;
+    pick the result up with `GET /company/vat/{checkId}` or a webhook) or,
+    once retries are exhausted, <b>unavailable</b>. <b>options.async</b>
+    skips waiting and returns <b>pending</b> at once. Germany and Spain
+    never return `name`/`address` -- VIES itself does not carry them for
+    those two countries, valid or not. The United Kingdom (`GB`), an
+    invalid format and a `vatNumber` that disagrees with `countryCode` are
+    rejected with HTTP 400; Northern Ireland (`XI`) is checked normally.
+    Once a check resolves in the background (`valid`, `invalid` or
+    `unavailable`), it is also delivered by webhook to the address in
+    <b>options.webhookUrl</b>, or else to the one set up for your project --
+    see the `companyVatResult` webhook.
+    To check many numbers at once, use `POST /company/vat/batch`.
+  operationId: CompanyVat
+  parameters:
+    - $ref: ./../../components/parameters/Api-Version.yaml
+    - $ref: ./../../components/parameters/Foxentry-Include-Request-Details.yaml
+  requestBody:
+    $ref: ./../../components/requestBodies/company/CompanyVatRequest.yaml
+  responses:
+    '200':
+      $ref: ./../../components/responses/company/CompanyVatResponse.yaml
+    '400':
+      $ref: ./../../components/responses/error/Error400Response.yaml
+    '401':
+      $ref: ./../../components/responses/error/Error401Response.yaml
+    '402':
+      $ref: ./../../components/responses/error/Error402Response.yaml
+    '403':
+      $ref: ./../../components/responses/error/Error403Response.yaml
+    '404':
+      $ref: ./../../components/responses/error/Error404Response.yaml
+    '405':
+      $ref: ./../../components/responses/error/Error405Response.yaml
+    '429':
+      $ref: ./../../components/responses/error/Error429Response.yaml
+    '500':
+      $ref: ./../../components/responses/error/Error500Response.yaml
+    '503':
+      $ref: ./../../components/responses/error/Error503Response.yaml
+  security:
+    - BearerAuth: []

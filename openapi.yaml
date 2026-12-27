@@ -27,13 +27,13 @@ info:
     comprehensive set of endpoints for numerous data categories. Whether you
     need information on a <b>Company</b>, an <b>Email</b> address, a
     <b>Location</b>, a <b>Name</b>, or a <b>Phone number</b>, Foxentry can help.
-    We are pleased to offer our valued clients a total of 12 endpoints in this
-    new version. <br><br>
-
     With the latest version of the Foxentry API, we have implemented advanced
     <b>Corrections</b> and <b>Suggestions</b>. This means that the data you
     receive will be more refined and precise, enabling you to make data-driven
     decisions with the utmost confidence. <br><br>
+
+    We are pleased to offer our valued clients a total of 15 endpoints in this
+    new version. <br><br>
 
     The latest Foxentry API version includes <b>HTTP global errors</b> but also
     <b>local error messages</b>, recognizing the need for clear and useful error
@@ -75,6 +75,10 @@ info:
         <td>Austria, Czech Republic, Hungary, Poland, and Slovakia</td>
       </tr>
       <tr>
+        <td>company/vat, company/vat/batch</td>
+        <td>Every EU member state via VIES, plus Northern Ireland (<code>XI</code>). The United Kingdom (<code>GB</code>) is not covered.</td>
+      </tr>
+      <tr>
         <td>email/validate</td>
         <td>Worldwide</td>
       </tr>
@@ -109,6 +113,18 @@ info:
     </table>
 
 
+    ## Webhooks
+
+    Some endpoints can deliver a result as it becomes available, instead of
+    (or alongside) polling for it -- see the <b>Webhooks</b> section below
+    for the exact payload, headers and retry schedule of each one. Every
+    delivery carries an HMAC-SHA256 signature over its timestamp and raw
+    body, keyed on your project's own webhook secret, and an
+    <b>idempotencyKey</b> that stays the same across every retry of one
+    event. A project's webhook address and secret are set up by Foxentry on
+    request at info@foxentry.com.
+
+
     ## Security
 
     As part of our commitment to data security, you are required to obtain a
@@ -136,6 +152,12 @@ paths:
     $ref: paths/company/CompanySearch.yaml
   /company/get:
     $ref: paths/company/CompanyGet.yaml
+  /company/vat:
+    $ref: paths/company/CompanyVat.yaml
+  /company/vat/batch:
+    $ref: paths/company/CompanyVatBatch.yaml
+  /company/vat/{checkId}:
+    $ref: paths/company/CompanyVatResult.yaml
   /email/validate:
     $ref: paths/email/EmailValidate.yaml
   /email/search:
@@ -154,6 +176,9 @@ paths:
     $ref: paths/phone/PhoneValidate.yaml
   /phone/search:
     $ref: paths/phone/PhoneSearch.yaml
+webhooks:
+  companyVatResult:
+    $ref: paths/webhooks/CompanyVatResultWebhook.yaml
 tags:
   - name: Company
     description: Company operations

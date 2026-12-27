@@ -1,0 +1,36 @@
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        request:
+          type: object
+          allOf:
+            - $ref: ./../../schemas/requests/company/CompanyVatBody.yaml
+          required:
+            - query
+      required:
+        - request
+    examples:
+      Request Example:
+        value:
+          request:
+            query:
+              vatNumber: CZ04997476
+            options:
+              maxWait: 15
+              async: false
+      Request Example With Requester:
+        value:
+          request:
+            query:
+              vatNumber: SK2120884337
+              requesterVatNumber: CZ04997476
+      Request Example With Webhook:
+        value:
+          request:
+            query:
+              vatNumber: CZ04997476
+            options:
+              async: true
+              webhookUrl: https://www.example.com/vat-result

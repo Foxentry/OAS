@@ -1,0 +1,27 @@
+value:
+  status: 200
+  request:
+    endpoint: company/vat/result
+    code: d4e5f6a7-349b-44fe-beb8-66149d406f33
+    checkId: 3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+  response:
+    data:
+      vies:
+        status: pending
+        source: vies
+        checkedAt: '2026-12-12T10:20:00+01:00'
+        checkId: 3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+        customId: null
+        resultUrl: https://api.foxentry.com/company/vat/3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+        countryCode: null
+        vatNumber: null
+        name: null
+        address: null
+        consultationNumber: null
+      vat: null
+    flags:
+      isViesVatPayer: null
+      isVatPayer: null
+      billable: false
+    errors: []
+  errors: []

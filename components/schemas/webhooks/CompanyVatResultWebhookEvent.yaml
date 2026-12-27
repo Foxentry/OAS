@@ -1,0 +1,59 @@
+type: object
+description: >-
+  The body Foxentry POSTs to `options.webhookUrl`, or else to the project's
+  own webhook address, once a `company/vat` check resolves in the background
+  -- the same data a `GET /company/vat/{checkId}` pickup would answer with for the same checkId,
+  delivered without polling. Never sent for a check answered entirely
+  synchronously (there is nothing to deliver later), and never while
+  `data.vies.status` is still `pending` -- only once a check has a final
+  answer (`valid`, `invalid` or `unavailable`).
+properties:
+  eventType:
+    type: string
+    enum: [company.vat.result, webhook.test]
+    description: >-
+      `company.vat.result` for a real delivery. `webhook.test` is a test
+      event that goes through the same signing and delivery path, its `data`
+      carries only a `message`.
+    example: company.vat.result
+  idempotencyKey:
+    type: string
+    description: >-
+      The same value on every retry of this one event -- the resolved
+      check's own `checkId`, never regenerated per attempt. Use it to
+      de-duplicate a delivery retried after a failed attempt.
+    example: 3f6a9c1d2b4e4f3a9c1d2b4e4f3a9c1d
+  occurredAt:
+    type: string
+    format: date-time
+    description: >-
+      When the underlying check resolved -- `data.vies.checkedAt` repeated
+      at the event's own top level.
+    example: '2026-12-12T10:19:40+01:00'
+  data:
+    oneOf:
+      - type: object
+        title: Check result
+        description: >-
+          The `data` object of the `GET /company/vat/{checkId}` response, the
+          same `vies` and `vat` a client polling for this checkId would see.
+        properties:
+          vies:
+            $ref: ./../../schemas/results/company/CompanyVatResult.yaml#/properties/data/oneOf/0/properties/vies
+          vat:
+            $ref: ./../../schemas/results/company/CompanyVatResult.yaml#/properties/data/oneOf/0/properties/vat
+        required:
+          - vies
+      - type: object
+        title: Test event
+        properties:
+          message:
+            type: string
+            example: vies-checker webhook test
+        required:
+          - message
+required:
+  - eventType
+  - idempotencyKey
+  - occurredAt
+  - data

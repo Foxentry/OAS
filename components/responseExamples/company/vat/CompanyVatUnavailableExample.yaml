@@ -1,0 +1,38 @@
+summary: >-
+  The rare fallback when the background stream itself cannot be enqueued
+  (processing disabled on this deployment, or a queue write failed) --
+  "unavailable" never comes back as "invalid". The common way a client
+  sees a final `unavailable` is after retries are exhausted in the
+  background, delivered via `GET /company/vat/{checkId}` (see the
+  `unavailable` example on that response) or a webhook, not synchronously
+  from this call.
+value:
+  status: 200
+  request:
+    endpoint: company/vat
+    code: a1b2c3d4-349b-44fe-beb8-66149d406f00
+    query:
+      vatNumber: DE123456789
+    options:
+      async: true
+  response:
+    data:
+      vies:
+        status: unavailable
+        source: vies
+        checkedAt: '2026-12-12T10:47:00+01:00'
+        checkId: null
+        customId: null
+        resultUrl: null
+        countryCode: DE
+        vatNumber: '123456789'
+        name: null
+        address: null
+        consultationNumber: null
+      vat: null
+    flags:
+      isViesVatPayer: null
+      isVatPayer: null
+      billable: false
+    errors: []
+  errors: []

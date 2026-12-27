@@ -1,0 +1,28 @@
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        request:
+          type: object
+          allOf:
+            - $ref: ./../../schemas/requests/company/CompanyVatBatchBody.yaml
+          required:
+            - query
+      required:
+        - request
+    examples:
+      Request Example:
+        value:
+          request:
+            query:
+              items:
+                - vatNumber: CZ04997476
+                  customId: order-1
+                - vatNumber: '2120884337'
+                  countryCode: SK
+                  customId: order-2
+                - vatNumber: XX1
+                  customId: order-3
+            options:
+              webhookUrl: https://www.example.com/vat-result

@@ -1,0 +1,13 @@
+summary: The checkId was never issued, or its result has already been removed.
+value:
+  status: 404
+  request:
+    endpoint: company/vat/result
+    code: f6a7b8c9-349b-44fe-beb8-66149d406f55
+  errors:
+    - group: VALUE
+      type: NOT_FOUND
+      subtype: checkId
+      severity: critical
+      relatedTo: [checkId]
+      description: null

@@ -1,0 +1,47 @@
+description: Successful response
+headers:
+  foxentry-api-version:
+    $ref: ./../../headers/Foxentry-Api-Version.yaml
+  foxentry-daily-credits-left:
+    $ref: ./../../headers/Foxentry-Daily-Credits-Left.yaml
+  foxentry-daily-credits-limit:
+    $ref: ./../../headers/Foxentry-Daily-Credits-Limit.yaml
+  foxentry-rate-limit:
+    $ref: ./../../headers/Foxentry-Rate-Limit.yaml
+  foxentry-rate-limit-period:
+    $ref: ./../../headers/Foxentry-Rate-Limit-Period.yaml
+  foxentry-rate-limit-remaining:
+    $ref: ./../../headers/Foxentry-Rate-Limit-Remaining.yaml
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        status:
+          type: integer
+          description: Status of API response.
+          example: 200
+        request:
+          allOf:
+            - type: object
+              properties:
+                endpoint:
+                  example: company/vat/batch
+            - $ref: ./../../schemas/GlobalRequest.yaml
+            - $ref: ./../../schemas/requests/company/CompanyVatBatchBody.yaml
+        response:
+          $ref: ./../../schemas/results/company/CompanyVatBatchResult.yaml
+        errors:
+          description: >-
+            List of errors related to the request. Should be empty if the
+            request finished successfully.
+          type: array
+          items: { }
+          maxItems: 0
+      required:
+        - status
+        - request
+        - response
+    examples:
+      accepted:
+        $ref: ./../../responseExamples/company/vat/CompanyVatBatchAcceptedExample.yaml

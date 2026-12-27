@@ -1,0 +1,12 @@
+value:
+  status: 503
+  request:
+    endpoint: company/vat/batch
+    code: b8c9d0e1-349b-44fe-beb8-66149d406f77
+  errors:
+    - group: REQUEST
+      type: BATCH
+      subtype: BULK_VERIFICATION_DISABLED
+      severity: critical
+      relatedTo: [items]
+      description: null
